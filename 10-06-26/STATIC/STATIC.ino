@@ -1,0 +1,32 @@
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+
+#define SCREEN_WIDTH 128
+#define SCREEN_HEIGHT 64
+
+Adafruit_SSD1306 display(SCREEN_WIDTH,SCREEN_HEIGHT);
+
+void setup(){
+  display.begin(SSD1306_SWITCHCAPVCC,0x3C);
+
+  display.clearDisplay();
+
+  display.setTextSize(2);
+  display.setTextColor(SSD1306_WHITE);
+  display.setCursor(10,20);
+
+  display.println(F("Hi"));
+  display.setCursor(10,40);
+  display.println(F("Jammal"));
+  display.drawLine(10,58,118,58,SSD1306_WHITE);
+  display.drawRect(4,12,128,50,SSD1306_WHITE);
+  display.drawCircle(106,24,6,SSD1306_WHITE);
+  display.drawTriangle(106,38,98,52,114,52,SSD1306_WHITE);
+
+  display.display();
+}
+
+void loop(){
+  
+}
